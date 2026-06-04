@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.5 on win32)" generated="2026-06-04T11:39:18.957703" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Agent" source="C:\Users\HP\Downloads\Project-1\test_agent.robot">
+<test id="s1-t1" name="Railway Subtraction Test" line="5">
+<kw name="Run Process" owner="Process">
+<msg time="2026-06-04T11:39:19.037159" level="INFO">Starting process:
+python calculator.py</msg>
+<msg time="2026-06-04T11:39:19.047794" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-06-04T11:39:31.708462" level="INFO">Process completed.</msg>
+<msg time="2026-06-04T11:39:31.709000" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>python</arg>
+<arg>calculator.py</arg>
+<arg>stdin=A train has 50 coaches and 10 coaches are removed</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-06-04T11:39:19.035222" elapsed="12.673860"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${result.stdout}</arg>
+<arg>Final Status: SUCCESS</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-04T11:39:31.709945" elapsed="0.002339"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${result.stdout}</arg>
+<arg>Answer: 40</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-04T11:39:31.712954" elapsed="0.001107"/>
+</kw>
+<status status="PASS" start="2026-06-04T11:39:19.033963" elapsed="12.680544"/>
+</test>
+<test id="s1-t2" name="Guardian Division By Zero Test" line="10">
+<kw name="Run Process" owner="Process">
+<msg time="2026-06-04T11:39:31.717198" level="INFO">Starting process:
+python calculator.py</msg>
+<msg time="2026-06-04T11:39:31.724375" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-06-04T11:39:35.917328" level="INFO">Process completed.</msg>
+<msg time="2026-06-04T11:39:35.917576" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>python</arg>
+<arg>calculator.py</arg>
+<arg>stdin=divide 50 coaches by 0 platforms</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-06-04T11:39:31.715819" elapsed="4.201815"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${result.stdout}</arg>
+<arg>Final Status: FAILED</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-04T11:39:35.918277" elapsed="0.000974"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${result.stdout}</arg>
+<arg>division by zero</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-06-04T11:39:35.919757" elapsed="0.000908"/>
+</kw>
+<status status="PASS" start="2026-06-04T11:39:31.715219" elapsed="4.205807"/>
+</test>
+<status status="PASS" start="2026-06-04T11:39:18.963293" elapsed="16.958595"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test Agent" id="s1" pass="2" fail="0" skip="0">Test Agent</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

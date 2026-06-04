@@ -1,0 +1,5 @@
+pydantic
+robotframework
+langgraph
+ollama
+typing_extensions
